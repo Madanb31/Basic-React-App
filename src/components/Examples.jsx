@@ -1,0 +1,54 @@
+import { useState } from 'react';
+import { EXAMPLES } from '../data.js';
+import TabButton from './TabButton.jsx';
+import Section from './Section.jsx';
+import Tabs from './Tabs.jsx';
+
+export default function Examples() {
+
+    const [selectedTopic, setSelectedTopic] = useState();
+    
+      function handleSelect(selectedButton) {
+        console.log(`Selected button: ${selectedButton}`);
+        setSelectedTopic(selectedButton);
+        // Here you can add logic to handle the selected tab
+        // For example, you could update state to show different content based on the selected tab
+      }
+    
+      let tabContent = <p>Select a topic to see the example.</p>;
+    
+      if (selectedTopic) {
+        tabContent = (
+          <div id="tab-content">
+            <h3>{EXAMPLES[selectedTopic].title}</h3>
+            <p>{EXAMPLES[selectedTopic].description}</p>
+            <pre>
+              <code>
+                {EXAMPLES[selectedTopic].code}
+              </code>
+            </pre>
+          </div>
+        );
+      }
+
+    return (
+        <Section title=""Examples id="examples">
+           <Tabs 
+           ButtonsContainer="menu"
+           buttons={
+                <>
+                    <TabButton
+                    isSelected={selectedTopic === 'components'}
+                    onClick={() => handleSelect('components')}>
+                    Components
+                </TabButton>
+                <TabButton isSelected={selectedTopic === 'jsx'} onClick={() => handleSelect('jsx')}>JSX</TabButton>
+                <TabButton isSelected={selectedTopic === 'props'} onClick={() => handleSelect('props')}>Props</TabButton>
+                <TabButton isSelected={selectedTopic === 'state'} onClick={() => handleSelect('state')}>State</TabButton>
+                </>
+           }>
+                {tabContent}
+           </Tabs>
+        </Section>
+    );
+}
